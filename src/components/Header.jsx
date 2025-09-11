@@ -6,7 +6,7 @@ function Header() {
     <nav className='flex justify-between w-full p-5 text-xl bg-sky-800 text-white fixed'>
       <Link to={'/'}>
         <i className="fa-solid fa-truck-fast me-1"></i>
-        <span>hi Cart</span>
+        <span>Sleek Buy</span>
       </Link>
       <ul className='flex'>
         <li className='px-5'>

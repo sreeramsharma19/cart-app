@@ -26,7 +26,7 @@ function Cart() {
                 <tr>
                   <td>1</td>
                   <td>title</td>
-                  <td><img height={'70px'} width={'70px'} src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyGf0AfEgYTP7MILrsBDaNiqg6RgPrOJB8Kg&s" alt="" /></td>
+                  <td><img height={'90px'} width={'90px'} src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-unselect-gallery-3-202509_GEO_EMEA?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsR3J2UHBBV3orM3VMYVQ4cFJXZmQxV0UrcUlEbEh2Rk1sa0ZoRVdlT2JpTnkwdVFSV09pcktsRHViVExZS1gwS3c3b3pFWnhZZ2g0M0pRR0pEdHVSRUhmTXBmdTlhUHZML1V0ZmVaYUlBQzhucjJmaXlqLzNtS210andxcnpxTmhR&traceId=1" alt="" /></td>
                   <td>
                     <div className='flex'>
                       <button className='font-bold'>-</button>
@@ -34,14 +34,14 @@ function Cart() {
                       <button className='font-bold'>+</button>
                     </div>
                   </td>
-                  <td>&400</td>
+                  <td>&1445 USD</td>
                   <td> <button><i className='fa-solid fa-trash text-red-500' ></i></button></td>
                 </tr>
               </tbody>
             </table>
             <div className='float-right mt-4'>
-              <button className='bg-red-600 text-white text-lg p-1 rounded mx-2'>EMPTY CART</button>
-              <Link to={'/'} className = 'bg-blue-600 text-white text-lg p-1 inline-block rounded mx-2'>SHOP MORE</Link>
+              <button className='bg-red-500 text-white  p-1 rounded mx-2'>Empty Cart</button>
+              <Link to={'/'} className = 'bg-sky-700 text-white  p-1 inline-block rounded mx-2'>Shop More</Link>
             </div>
           </div>
 

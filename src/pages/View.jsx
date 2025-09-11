@@ -1,45 +1,55 @@
-import React from 'react'
-import Header from '../components/Header'
+import React from 'react';
+import Header from '../components/Header';
 
 function View() {
   return (
     <>
       <Header />
-      <div>
-        <div className="grid grid-cols-2 gap-4 ">
-
-
-          <div className='flex justify-center items-center flex-col'>
-            <div >
-              <img height={'250px'} width={'350px'} src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQGT5Cz1Q6CsSceUIia6leX4v9C_LakibfYA&s" alt="product" />
-            </div>
-            <div className='flex  my-4 '>
-              <button className='py-1 px-2 bg-blue-500 text-white font-medium rounded me-20'>ADD To Wishlist</button>
-              <button className='py-1 px-2 bg-green-500 text-white font-medium  rounded'>ADD TO Cart</button>
-            </div>
-          </div>
-          <div>
-            <h1 className='text-3xl font-bold'>Title</h1>
-            <h2 className='text-2xl text-red-500 font-bold' >$300</h2>
-            <h3 className='text-xl  mt-3'><span className='font-bold'>Brand</span> : Essence</h3>
-            <h3 className='text-xl  mt-3'><span className='font-bold'>Categorey</span> : Essence</h3>
-            <h3 className='text-xl  mt-3'><span className='font-bold'>Description</span> : The Essence Mascara Lash Princess is a popular mascara known for its volumizing and lengthening effects. Achieve dramatic lashes with this long-lasting and cruelty-free formula</h3>
-            <h3 className='text-xl font-bold my-5'>Client Review</h3>
-            {/* review tobe duplicate */}
-            <div className='rounded shadow my-3 p-2'>
-              <p><span className='font-Bold'>Client-Name</span> : Message</p>
-              <p>Rating : 3 <i className="fa-solid fa-star text-yellow-400"></i></p>
-
-            </div>
+      <div className="grid grid-cols-2 gap-4 p-5">
+        {/* Product Image & Buttons */}
+        <div className="flex flex-col justify-center items-center">
+          <img
+            style={{ height: '200px' }}
+            src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-unselect-gallery-3-202509_GEO_EMEA?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsR3J2UHBBV3orM3VMYVQ4cFJXZmQxV0UrcUlEbEh2Rk1sa0ZoRVdlT2JpTnkwdVFSV09pcktsRHViVExZS1gwS3c3b3pFWnhZZ2g0M0pRR0pEdHVSRUhmTXBmdTlhUHZML1V0ZmVaYUlBQzhucjJmaXlqLzNtS210andxcnpxTmhR&traceId=1"
+            alt="product"
+            className="mb-10"
+          />
+          <div className="flex gap-4 my-4">
+            <button className="py-1 px-4 bg-blue-500 text-white font-medium rounded">
+              ADD TO Wishlist
+            </button>
+            <button className="py-1 px-4 bg-green-500 text-white font-medium rounded">
+              ADD TO Cart
+            </button>
           </div>
         </div>
-        <div>
 
+        {/* Product Details */}
+        <div className="py-13">
+          <h1 className="text-3xl font-bold">iphone Air</h1>
+          <h2 className="text-2xl text-red-500 font-bold">$1445 USD</h2>
+          <h3 className="text-xl mt-3">
+            <span className="font-bold">Brand</span> : iphone
+          </h3>
+          <h3 className="text-xl mt-3">
+            <span className="font-bold">Category</span> : Air
+          </h3>
+          <h3 className="text-xl mt-3">
+            <span className="font-bold">Description</span> : The iPhone Air is designed to combine premium performance with sleek portability. It focuses on being ultra-lightweight, slim, and stylish while still delivering the power iPhone users expect.
+          </h3>
+          <h3 className="text-xl font-bold my-5">Client Review</h3>
+          <div className="rounded shadow my-3 p-2">
+            <p>
+              <span className="font-bold">Client-Name</span> : Message
+            </p>
+            <p>
+              Rating : 4.5 <i className="fa-solid fa-star text-yellow-400"></i>
+            </p>
+          </div>
         </div>
-
       </div>
     </>
-  )
+  );
 }
 
-export default View
+export default View;

@@ -8,12 +8,11 @@ function Footer() {
         {/* Logo and About */}
         <div>
           <h2 className="flex items-center text-2xl font-bold mb-2">
-            <span className="mr-2"><i class="fa-solid fa-truck-ramp-box me-1"></i></span>Cartico
+            <span className="mr-2"><i class="fa-solid fa-truck-ramp-box me-1"></i></span>Sleek Buy
             </h2>
           <p className="text-sm leading-relaxed">
-            Designed and built with all the love in the world by the Luminar team with the help of our contributors. <br />
-            Code licensed Luminar, docs CC BY 3.0. <br />
-            Currently v5.3.2.
+            Designed and brought to you with passion by the Sleek Buy team, with love for every iPhone enthusiast. All code is licensed under Sleek Buy, and product info is shared with care. Currently running version 1.0.0. <br />
+            
           </p>
         </div>
 
@@ -60,7 +59,7 @@ function Footer() {
 
       {/* Bottom copyright */}
       <div className="text-center text-sm mt-10 border-t border-slate-400 pt-4">
-        Copyright © July 2024 Batch, Daily Cart. Built with React Redux.
+       Copyright © 2025 Sleek Buy Inc. All rights reserved.
       </div>
     </div>
   )
