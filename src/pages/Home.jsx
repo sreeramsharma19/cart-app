@@ -17,18 +17,30 @@ function Home() {
     <>
     <Header/>
     <div style={{paddingTop:'100px'}} className='mx-5'>
+     { 
+     loading?
+     <p>Loading..</p>
+     :
       <div className="grid grid-cols-4 gap-4">
-        <div className='rounded p-2 shadow'>
+       {
+        allProducts?.length>0?
+        allProducts?.map(product=>(
+           <div key={product?.id} className='rounded p-2 shadow'>
          {/* image */}
-         <img height={'200px'} src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-unselect-gallery-3-202509_GEO_EMEA?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsR3J2UHBBV3orM3VMYVQ4cFJXZmQxV0UrcUlEbEh2Rk1sa0ZoRVdlT2JpTnkwdVFSV09pcktsRHViVExZS1gwS3c3b3pFWnhZZ2g0M0pRR0pEdHVSRUhmTXBmdTlhUHZML1V0ZmVaYUlBQzhucjJmaXlqLzNtS210andxcnpxTmhR&traceId=1" alt="" />
+         <img height={'200px'} src={product?.thumbnail} alt="" />
          <div className='text-center'>
           {/* title */}
-          <h3 className='text-xl'>title</h3>
+          <h3 className='text-xl'>{product?.title}</h3>
           {/* link */}
-          <Link to={`/id/view`}className=' bg-sky-700 p-1 rounded text-white mt-3 inline-block'>View More</Link>
+          <Link to={`/${product?.id}/view`}className=' bg-sky-700 p-1 rounded text-white mt-3 inline-block'>View More</Link>
          </div>
         </div>
+        ))
+        :
+        <p>Product not found</p>
+       }
       </div>
+      }
     </div>
     </>
   )

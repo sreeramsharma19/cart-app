@@ -1,7 +1,42 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import Header from '../components/Header';
+import { useParams } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { addToWishlist } from '../redux/slices/wishlistSlice';
+import { addToCart } from '../redux/slices/cartSlice';
 
 function View() {
+  const userWishlist = useSelector(state => state.wishlistReducer)
+  const userCart = useSelector(state => state.cartReducer)   // 👈 added this
+  const dispatch = useDispatch()
+  const { id } = useParams()
+
+  const [product, setProduct] = useState({})
+  
+  useEffect(() => {
+    const allProducts = JSON.parse(sessionStorage.getItem("allProducts"))
+    setProduct(allProducts.find(item => item.id == id))
+  }, [id])
+
+  const handleAddToWishlist = () => {
+    const existingProduct = userWishlist?.find(item => item.id == product.id)
+    if (existingProduct) {
+      alert('Product already exists in your wishlist')
+    } else {
+      dispatch(addToWishlist(product))
+    }
+  }
+
+  const handleCart = () => {
+    const existingProduct = userCart?.find(item => item.id == product.id)
+    if (existingProduct) {
+      alert('Product already exists in your cart')
+    } else {
+      dispatch(addToCart(product))   // 👈 add product if not in cart
+      alert('Product added to cart successfully')
+    }
+  }
+
   return (
     <>
       <Header />
@@ -10,15 +45,21 @@ function View() {
         <div className="flex flex-col justify-center items-center">
           <img
             style={{ height: '200px' }}
-            src="https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-unselect-gallery-3-202509_GEO_EMEA?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsR3J2UHBBV3orM3VMYVQ4cFJXZmQxV0UrcUlEbEh2Rk1sa0ZoRVdlT2JpTnkwdVFSV09pcktsRHViVExZS1gwS3c3b3pFWnhZZ2g0M0pRR0pEdHVSRUhmTXBmdTlhUHZML1V0ZmVaYUlBQzhucjJmaXlqLzNtS210andxcnpxTmhR&traceId=1"
+            src={product?.thumbnail}
             alt="product"
             className="mb-10"
           />
           <div className="flex gap-4 my-4">
-            <button className="py-1 px-4 bg-blue-500 text-white font-medium rounded">
+            <button
+              onClick={handleAddToWishlist}
+              className="py-1 px-4 bg-blue-500 text-white font-medium rounded"
+            >
               ADD TO Wishlist
             </button>
-            <button className="py-1 px-4 bg-green-500 text-white font-medium rounded">
+            <button
+              onClick={handleCart}
+              className="py-1 px-4 bg-green-500 text-white font-medium rounded"
+            >
               ADD TO Cart
             </button>
           </div>
@@ -26,26 +67,31 @@ function View() {
 
         {/* Product Details */}
         <div className="py-13">
-          <h1 className="text-3xl font-bold">iphone Air</h1>
-          <h2 className="text-2xl text-red-500 font-bold">$1445 USD</h2>
+          <h1 className="text-3xl font-bold">{product?.title}</h1>
+          <h2 className="text-2xl text-red-500 font-bold">${product?.price}</h2>
           <h3 className="text-xl mt-3">
-            <span className="font-bold">Brand</span> : iphone
+            <span className="font-bold">Brand</span> : {product?.brand}
           </h3>
           <h3 className="text-xl mt-3">
-            <span className="font-bold">Category</span> : Air
+            <span className="font-bold">Category</span> : {product?.category}
           </h3>
           <h3 className="text-xl mt-3">
-            <span className="font-bold">Description</span> : The iPhone Air is designed to combine premium performance with sleek portability. It focuses on being ultra-lightweight, slim, and stylish while still delivering the power iPhone users expect.
+            <span className="font-bold">Description</span> : {product?.description}
           </h3>
           <h3 className="text-xl font-bold my-5">Client Review</h3>
-          <div className="rounded shadow my-3 p-2">
-            <p>
-              <span className="font-bold">Client-Name</span> : Message
-            </p>
-            <p>
-              Rating : 4.5 <i className="fa-solid fa-star text-yellow-400"></i>
-            </p>
-          </div>
+          {
+            product?.reviews?.length > 0 &&
+            product.reviews.map((item, idx) => (
+              <div key={idx} className="rounded shadow my-3 p-2">
+                <p>
+                  <span className="font-bold">{item?.reviewerName}</span> : {item?.comment} !
+                </p>
+                <p>
+                  Rating : {item?.rating} <i className="fa-solid fa-star text-yellow-400"></i>
+                </p>
+              </div>
+            ))
+          }
         </div>
       </div>
     </>
